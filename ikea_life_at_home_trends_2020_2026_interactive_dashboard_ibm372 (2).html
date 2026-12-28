@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IKEA Life at Home Trends (2020–2026) — Interactive Dashboard | IBM372</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .tab-btn.active {
+      background-color: #0058A3;
+      color: #FFFFFF;
+      border-color: #0058A3;
+      box-shadow: 0 2px 6px rgba(0, 88, 163, 0.25);
+    }
+    .pill-btn.active {
+      background-color: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+    .lang-btn.active {
+      background-color: #FFDB00;
+      color: #004B8D;
+      font-weight: 700;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-[#004B8D] text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#FFDB00] text-[#004B8D] flex items-center justify-center font-bold text-lg shrink-0">
+          <i data-lucide="home" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 id="hdrTitle" class="text-lg sm:text-xl font-bold tracking-tight leading-snug">
+            IKEA Life at Home Trends Dashboard (2020–2026)
+          </h1>
+          <p id="hdrSubtitle" class="text-xs sm:text-sm text-blue-100">
+            IBM372 Consumer Behaviour (AY 2027) • กรณีศึกษาและแบบอย่างโดย อ.ธรณินทร์ ขำรินทร์ (Payap University)
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Controls: TH/EN Switcher + Anonymous Q&A + Caveats -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-lg bg-white/15 p-0.5 border border-white/20" role="group" aria-label="Language switcher">
+          <button id="langThBtn" type="button" data-lang="th" class="lang-btn active px-2.5 py-1.5 rounded-md text-xs font-medium transition cursor-pointer">ไทย</button>
+          <button id="langEnBtn" type="button" data-lang="en" class="lang-btn px-2.5 py-1.5 rounded-md text-xs font-medium text-white hover:bg-white/10 transition cursor-pointer">EN</button>
+        </div>
+        <button id="openQaBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#FFDB00] hover:bg-amber-300 text-[#004B8D] text-xs sm:text-sm font-bold transition cursor-pointer shadow-xs">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span id="qaBtnLabel">ถามนิยาม &amp; การตีความ</span>
+        </button>
+        <button id="openCaveatBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-medium transition cursor-pointer">
+          <i data-lucide="alert-triangle" class="w-4 h-4 text-[#FFDB00]"></i>
+          <span id="caveatBtnLabel">ข้อควรระวังฐานข้อมูล (7 ฉบับ)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 overflow-x-auto no-scrollbar">
+        <nav id="tabNav" class="flex items-center gap-2 min-w-max" aria-label="Trend topics">
+          <button type="button" data-tab="overview" class="tab-btn active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer" data-i18n="tab_overview">ภาพรวม 7 ปี</button>
+          <button type="button" data-tab="needs" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer" data-i18n="tab_needs">1. Emotional Needs</button>
+          <button type="button" data-tab="concerns" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer" data-i18n="tab_concerns">2. ความกังวลหลัก</button>
+          <button type="button" data-tab="ideal" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer" data-i18n="tab_ideal">3. บ้านในอุดมคติ</button>
+          <button type="button" data-tab="positivity" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer" data-i18n="tab_positivity">4. ความสุข &amp; อนาคต</button>
+          <button type="button" data-tab="sleep" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer" data-i18n="tab_sleep">5. การนอนหลับ (2025)</button>
+          <button type="button" data-tab="sustainability" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer" data-i18n="tab_sustainability">6. ความยั่งยืน &amp; รีโนเวต</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- PANEL: OVERVIEW -->
+    <section id="panel-overview" class="tab-panel space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-2">
+            <span data-i18n="kpi1_title">ความต้องการอันดับ 1 (2025)</span>
+            <i data-lucide="heart" class="w-4 h-4 text-[#0058A3]"></i>
+          </div>
+          <div class="text-3xl font-bold text-[#004B8D]">86%</div>
+          <p class="text-xs text-slate-600 mt-1" data-i18n="kpi1_desc"><strong>Comfort</strong> เพิ่มจาก 80% (2023) แต่ยังมี Gap 27%</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-2">
+            <span data-i18n="kpi2_title">IKEA Sleep Score ประเทศไทย</span>
+            <i data-lucide="moon" class="w-4 h-4 text-amber-500"></i>
+          </div>
+          <div class="text-3xl font-bold text-[#004B8D]">65 <span class="text-base font-normal text-slate-400">/ 100</span></div>
+          <p class="text-xs text-slate-600 mt-1" data-i18n="kpi2_desc">สูงกว่าค่าเฉลี่ยโลก (63) และ 71% ยกให้การนอนเป็นความสุขสูงสุด</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-2">
+            <span data-i18n="kpi3_title">ลงมือทำเพื่อสภาพอากาศ (2026)</span>
+            <i data-lucide="leaf" class="w-4 h-4 text-emerald-600"></i>
+          </div>
+          <div class="text-3xl font-bold text-emerald-700">83%</div>
+          <p class="text-xs text-slate-600 mt-1" data-i18n="kpi3_desc">แรงจูงใจอันดับ 1 คือช่วยประหยัดเงิน (54%)</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-2">
+            <span data-i18n="kpi4_title">วางแผนปรับพื้นที่จัดเก็บ (2026)</span>
+            <i data-lucide="package" class="w-4 h-4 text-indigo-600"></i>
+          </div>
+          <div class="text-3xl font-bold text-indigo-700">37%</div>
+          <p class="text-xs text-slate-600 mt-1" data-i18n="kpi4_desc">วางแผนอัปเดต Storage ใน 6 เดือน และ 26% วางแผนรีโนเวต</p>
+        </div>
+      </div>
+
+      <!-- 7-Year Story Timeline -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900" data-i18n="ov_table_title">เส้นทางวิวัฒนาการ Life at Home (2020–2026)</h2>
+            <p class="text-xs text-slate-500" data-i18n="ov_table_sub">เปรียบเทียบขอบเขตการสำรวจ กลุ่มตัวอย่าง และธีมหลักของรายงานทั้ง 7 ฉบับ</p>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200" data-i18n="ov_badge">
+            ระวัง: ปี 2020–2024 เป็นฉบับ Estonia+Global / ปี 2025 เป็น Sleep Report
+          </span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
+                <th class="py-2.5 px-3 font-semibold" data-i18n="th_year">ปี</th>
+                <th class="py-2.5 px-3 font-semibold" data-i18n="th_edition">ชื่อรายงาน / ฉบับ</th>
+                <th class="py-2.5 px-3 font-semibold" data-i18n="th_sample">ผู้สำรวจ &amp; กลุ่มตัวอย่าง</th>
+                <th class="py-2.5 px-3 font-semibold" data-i18n="th_highlight">ประเด็นเด่นสำหรับ Visualization</th>
+              </tr>
+            </thead>
+            <tbody id="overviewTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 1: EMOTIONAL NEEDS -->
+    <section id="panel-needs" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold" data-i18n="needs_title">วิวัฒนาการ 8 Emotional Needs (Global 31 ประเทศ)</h2>
+              <p class="text-xs text-slate-500" data-i18n="needs_sub">ปรับฐานมาตรฐานเดียวกันในปี 2023 → 2024 → 2025 (จากรายงานปี 2026)</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" data-needs-chart="bar" class="pill-btn active px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 cursor-pointer" data-i18n="btn_bar">กราฟแท่ง</button>
+              <button type="button" data-needs-chart="line" class="pill-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 cursor-pointer" data-i18n="btn_line">กราฟเส้น</button>
+            </div>
+          </div>
+          <div class="relative h-80">
+            <canvas id="needsTrendChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold" data-i18n="gap_title">Need Gaps ปี 2026 แยกตามกลุ่มชีวิต</h2>
+            <p class="text-xs text-slate-500" data-i18n="gap_sub">ช่องว่างระหว่าง "ความสำคัญ" กับ "ประสบการณ์จริง" (%)</p>
+          </div>
+          <div>
+            <label for="gapSegmentSelect" class="block text-xs font-medium text-slate-600 mb-1.5" data-i18n="gap_filter_lbl">เลือกกลุ่มผู้บริโภค (Segmentation Filter):</label>
+            <select id="gapSegmentSelect" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0058A3]"></select>
+          </div>
+          <div class="relative h-60">
+            <canvas id="needsGapChart"></canvas>
+          </div>
+          <div id="gapInsightBox" class="p-3.5 rounded-xl bg-blue-50 border border-blue-100 text-xs text-slate-700 leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: MAIN CONCERNS -->
+    <section id="panel-concerns" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold" data-i18n="concerns_title">ความกังวลหลักของคนทั่วโลก (2023–2025)</h2>
+            <p class="text-xs text-slate-500" data-i18n="concerns_sub">สัดส่วนผู้ตอบที่เลือกเป็นความกังวลอันดับต้นๆ (% Top Concerns — ฐาน Global)</p>
+          </div>
+          <div class="relative h-80">
+            <canvas id="concernsChart"></canvas>
+          </div>
+        </div>
+        <div class="lg:col-span-4 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center gap-2">
+            <i data-lucide="info" class="w-4 h-4 text-amber-600"></i>
+            <h3 class="text-sm font-bold text-slate-900" data-i18n="c22_title">ฐานอ้างอิงปี 2022 (มาตรวัดต่างกัน)</h3>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed" data-i18n="c22_desc">
+            ปี 2022 ใช้คำถามระดับความกังวล (% Concerned) จึงไม่ควรพล็อตลงแกนเดียวกับปี 2023–2025 แต่ใช้เทียบลำดับความสำคัญได้:
+          </p>
+          <div id="c22Bars" class="space-y-2.5 text-xs"></div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900" data-i18n="c22_note">
+            <strong>จุดเปลี่ยนสำคัญ:</strong> สภาพอากาศสุดขั้วเพิ่มจาก 16% (2023) เป็น 19% (2025) และความแตกแยกทางสังคมเพิ่มจาก 17% เป็น 20%
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: IDEAL HOME -->
+    <section id="panel-ideal" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold" data-i18n="ideal_title">นิยาม "บ้านในอุดมคติ" (A home that helps me...)</h2>
+            <p class="text-xs text-slate-500" data-i18n="ideal_sub">เปรียบเทียบข้อมูล Global ที่เทียบตรงกันได้ในปี 2022, 2023 และ 2026</p>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 bg-slate-100 px-3 py-2 rounded-lg cursor-pointer">
+            <input id="toggleLockdownBaseline" type="checkbox" class="rounded text-[#0058A3] focus:ring-[#0058A3]" />
+            <span data-i18n="ideal_toggle">แสดงบริบทยุคล็อกดาวน์ (2020–2021)</span>
+          </label>
+        </div>
+        <div class="relative h-80">
+          <canvas id="idealHomeChart"></canvas>
+        </div>
+        <div id="lockdownBaselineBox" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h4 class="text-xs font-bold text-[#004B8D] uppercase mb-2" data-i18n="ld20_title">ปี 2020 — พื้นที่ที่อยากปรับปรุงช่วงล็อกดาวน์ (Global)</h4>
+            <ul class="text-xs text-slate-700 space-y-1" data-i18n="ld20_list">
+              <li>• พื้นที่สำหรับงานอดิเรก (Space for hobbies): <strong>38%</strong></li>
+              <li>• สวนส่วนตัว / พื้นที่กลางแจ้ง (Private garden/outdoor): <strong>35%</strong></li>
+              <li>• มุมทำงาน / อ่านหนังสือ (Study/home working): <strong>33%</strong></li>
+              <li>• เปิดรับการย้ายออกไกลจากที่ทำงานเพื่อบ้านที่ดีกว่า: <strong>47%</strong></li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h4 class="text-xs font-bold text-[#004B8D] uppercase mb-2" data-i18n="ld21_title">ปี 2021 — ปัจจัยที่สำคัญขึ้นหลังล็อกดาวน์ (Global)</h4>
+            <ul class="text-xs text-slate-700 space-y-1" data-i18n="ld21_list">
+              <li>• อยู่ใกล้ครอบครัวและเพื่อน (Proximity to friends &amp; family): <strong>36%</strong></li>
+              <li>• พื้นที่เพื่อความเป็นส่วนตัว (Space for privacy): <strong>35%</strong></li>
+              <li>• บ้านที่กว้างขวางขึ้น (Spacious home): <strong>31%</strong></li>
+              <li>• สวนส่วนตัวหรือระเบียง (Private garden/balcony): <strong>29%</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: POSITIVITY & OUTLOOK -->
+    <section id="panel-positivity" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold" data-i18n="pos1_title">ความสุขกับบ้านปัจจุบัน vs มองบวกต่ออนาคต (Global)</h2>
+            <p class="text-xs text-slate-500" data-i18n="pos1_sub">แนวโน้มความเชื่อมั่นในช่วง 2 ปีข้างหน้า (2021–2026) และความพึงพอใจบ้านปัจจุบัน (2023–2026)</p>
+          </div>
+          <div class="relative h-72">
+            <canvas id="positivityTrendChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold" data-i18n="pos2_title">เหตุการณ์ชีวิตที่กำหนดความสุขกับบ้าน (2026)</h2>
+            <p class="text-xs text-slate-500" data-i18n="pos2_sub">เปรียบเทียบ % มองบวกต่ออนาคตและ % พอใจชีวิตในบ้านตามกลุ่มบริบทชีวิต</p>
+          </div>
+          <div class="relative h-72">
+            <canvas id="lifeEventPositivityChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 5: SLEEP 2025 -->
+    <section id="panel-sleep" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold" data-i18n="sleep1_title">IKEA Sleep Score 2025 (เต็ม 100 คะแนน)</h2>
+              <p class="text-xs text-slate-500" data-i18n="sleep1_sub">สำรวจ 55,221 คน ใน 57 ตลาด — <strong>ประเทศไทยได้ 65 คะแนน</strong> (สูงกว่าค่าเฉลี่ยโลก 63)</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FFDB00] text-[#004B8D]">Thailand: 65</span>
+          </div>
+          <div class="relative h-80">
+            <canvas id="sleepCountryChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-bold" data-i18n="sleep2_title">เจาะลึกความเหลื่อมล้ำ &amp; พฤติกรรม</h2>
+            <div class="flex gap-1.5">
+              <button type="button" data-sleep-view="inequality" class="pill-btn active px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-200 cursor-pointer" data-i18n="btn_ineq">ความเหลื่อมล้ำ</button>
+              <button type="button" data-sleep-view="screens" class="pill-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-200 cursor-pointer" data-i18n="btn_screens">หน้าจอบนเตียง</button>
+            </div>
+          </div>
+          <div class="relative h-64">
+            <canvas id="sleepSubChart"></canvas>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-slate-700 leading-relaxed" data-i18n="sleep_note">
+            <strong>Global Sleep Gap:</strong> คนทั่วโลกนอนน้อยกว่าที่ต้องการเฉลี่ย <strong>1 ชม. 20 นาที</strong> และกลุ่มอายุ 18–24 ปีใช้มือถือบนเตียงสูงถึง <strong>86%</strong> (ค่าเฉลี่ยโลก 72%)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 6: SUSTAINABILITY & RENOVATION -->
+    <section id="panel-sustainability" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold" data-i18n="sus1_title">ความยั่งยืนและสภาพภูมิอากาศในบ้าน (2026)</h2>
+              <p class="text-xs text-slate-500" data-i18n="sus1_sub">เลือกดูมิติ: พฤติกรรมที่ทำจริง / แรงจูงใจ / อุปสรรคหลัก</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" data-climate-view="actions" class="pill-btn active px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-200 cursor-pointer" data-i18n="btn_actions">สิ่งที่ทำจริง</button>
+              <button type="button" data-climate-view="motivators" class="pill-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-200 cursor-pointer" data-i18n="btn_motiv">แรงจูงใจ</button>
+              <button type="button" data-climate-view="barriers" class="pill-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-200 cursor-pointer" data-i18n="btn_barriers">อุปสรรค</button>
+            </div>
+          </div>
+          <div class="relative h-72">
+            <canvas id="climateDetailChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold" data-i18n="reno_title">การปรับบ้าน รีโนเวต และพื้นที่จัดเก็บ (2020–2026)</h2>
+            <p class="text-xs text-slate-500" data-i18n="reno_sub">จากปรับบ้านรับล็อกดาวน์ (40%) สู่จัดระเบียบ (60%) และแผนปรับ Storage ใน 6 เดือน (37%)</p>
+          </div>
+          <div class="relative h-72">
+            <canvas id="renovationChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Quick-Ask Button -->
+  <button id="fabQaBtn" type="button" class="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-[#004B8D] hover:bg-[#003a6e] text-white shadow-xl border-2 border-[#FFDB00] text-xs sm:text-sm font-semibold transition cursor-pointer">
+    <i data-lucide="message-square-text" class="w-4 h-4 text-[#FFDB00]"></i>
+    <span id="fabQaLabel">ผู้ช่วยตีความข้อมูล (Anonymous)</span>
+  </button>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
+      <span data-i18n="footer_left">แหล่งข้อมูล: IKEA Life at Home Reports 2020–2026 (Ingka Group / Ipsos MORI / YouGov / GlobeScan)</span>
+      <span data-i18n="footer_right">จัดทำเพื่อประกอบการสอนวิชา IBM372 Consumer Behaviour • อ.ธรณินทร์ ขำรินทร์</span>
+    </div>
+  </footer>
+
+  <!-- Methodology Caveat Modal -->
+  <div id="caveatModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-alert" class="w-5 h-5 text-amber-600"></i>
+          <h3 class="text-base font-bold text-slate-900" data-i18n="cav_title">ข้อควรระวังเชิงระเบียบวิธีวิจัย (Methodological Caveats)</h3>
+        </div>
+        <button id="closeCaveatBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer" aria-label="Close modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <p data-i18n="cav_p1"><strong>1. ความแตกต่างของฉบับรายงาน (2020–2024 vs 2026):</strong> ไฟล์ปี 2020–2024 เป็นฉบับเอสโตเนีย/บอลติกที่มีตัวเลข Global ประกอบ ส่วนไฟล์ปี 2026 เป็นฉบับ Global มาตรฐานที่ปรับฐานย้อนหลังปี 2023–2024 ให้เป็น 31 ประเทศเดียวกัน</p>
+        <p data-i18n="cav_p2"><strong>2. ปี 2025 เป็นรายงานเฉพาะด้านการนอนหลับ:</strong> ไฟล์ปี 2025 คือ <em>IKEA Sleep Report 2025</em> (57 ตลาด รวมไทย) ไม่ใช่แบบสอบถาม Tracker ประจำปี จึงจัดแสดงแยกเป็น Deep-Dive Module</p>
+        <p data-i18n="cav_p3"><strong>3. การเปลี่ยนมาตรวัดความกังวล (2022 vs 2023–2025):</strong> ปี 2022 วัดสัดส่วนผู้ที่ "กังวล" (% Concerned) ขณะที่ปี 2023–2025 ให้เลือก "ความกังวลอันดับต้นๆ" (% Top Concerns) จึงแยกแสดงคนละกราฟเพื่อป้องกันการตีความผิดพลาด</p>
+      </div>
+      <div class="pt-2 flex justify-end">
+        <button id="okCaveatBtn" type="button" class="px-4 py-2 rounded-lg bg-[#0058A3] text-white text-xs sm:text-sm font-medium hover:bg-[#004B8D] cursor-pointer" data-i18n="btn_ok">รับทราบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Anonymous Built-in Data Interpreter Modal (Zero API / Zero Membership) -->
+  <div id="qaModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 flex flex-col max-h-[88vh] overflow-hidden">
+      <!-- Modal Header -->
+      <div class="bg-[#004B8D] text-white px-5 py-4 flex items-center justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-[#FFDB00]"></i>
+            <h3 class="text-sm sm:text-base font-bold" data-i18n="qa_title">โหมดสอบถามนิยาม &amp; การตีความข้อมูล (Local Engine)</h3>
+          </div>
+          <p class="text-[11px] text-blue-100 mt-0.5" data-i18n="qa_sub">ทำงานแบบ Anonymous 100% ภายในเบราว์เซอร์ • ไม่ต้องล็อกอิน • ไม่ใช้ API เสียเงิน • อ้างอิงข้อมูลจริง 2020–2026</p>
+        </div>
+        <div class="flex items-center gap-1">
+          <button id="clearQaBtn" type="button" class="px-2.5 py-1 rounded-md bg-white/15 hover:bg-white/25 text-xs cursor-pointer" data-i18n="qa_clear">ล้างแชต</button>
+          <button id="closeQaBtn" type="button" class="p-1.5 rounded-lg hover:bg-white/15 text-white cursor-pointer" aria-label="Close Q&A">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Prompts -->
+      <div class="px-5 py-3 bg-slate-50 border-b border-slate-200">
+        <div class="text-[11px] font-semibold text-slate-500 mb-2" data-i18n="qa_quick_lbl">คำถามยอดนิยม (คลิกเพื่อประมวลผลทันที):</div>
+        <div id="quickPromptsContainer" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Chat Messages -->
+      <div id="qaMessages" class="flex-1 overflow-y-auto p-5 space-y-3 bg-white text-xs sm:text-sm"></div>
+
+      <!-- Input Bar -->
+      <form id="qaForm" class="p-3.5 bg-slate-50 border-t border-slate-200 flex items-center gap-2">
+        <input id="qaInput" type="text" autocomplete="off" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0058A3]" placeholder="พิมพ์คำถาม เช่น Need Gap คืออะไร? หรือ ตีความ Sleep Score ไทย 65 อย่างไร?" />
+        <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0058A3] hover:bg-[#004B8D] text-white text-xs sm:text-sm font-semibold transition cursor-pointer shrink-0">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span data-i18n="qa_send">ถาม</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let currentLang = 'th';
+    try {
+      const saved = localStorage.getItem('ikea_dash_lang');
+      if (saved === 'en' || saved === 'th') currentLang = saved;
+    } catch (e) {}
+
+    const charts = {};
+
+    const I18N = {
+      th: {
+        hdrTitle: 'IKEA Life at Home Trends Dashboard (2020–2026)',
+        hdrSubtitle: 'IBM372 Consumer Behaviour (AY 2027) • กรณีศึกษาและแบบอย่างโดย อ.ธรณินทร์ ขำรินทร์ (Payap University)',
+        qaBtnLabel: 'ถามนิยาม & การตีความ',
+        caveatBtnLabel: 'ข้อควรระวังฐานข้อมูล (7 ฉบับ)',
+        fabQaLabel: 'ผู้ช่วยตีความข้อมูล (Anonymous)',
+        tab_overview: 'ภาพรวม 7 ปี',
+        tab_needs: '1. Emotional Needs',
+        tab_concerns: '2. ความกังวลหลัก',
+        tab_ideal: '3. บ้านในอุดมคติ',
+        tab_positivity: '4. ความสุข & อนาคต',
+        tab_sleep: '5. การนอนหลับ (2025)',
+        tab_sustainability: '6. ความยั่งยืน & รีโนเวต',
+        kpi1_title: 'ความต้องการอันดับ 1 (2025)',
+        kpi1_desc: '<strong>Comfort</strong> เพิ่มจาก 80% (2023) แต่ยังมี Gap 27%',
+        kpi2_title: 'IKEA Sleep Score ประเทศไทย',
+        kpi2_desc: 'สูงกว่าค่าเฉลี่ยโลก (63) และ 71% ยกให้การนอนเป็นความสุขสูงสุด',
+        kpi3_title: 'ลงมือทำเพื่อสภาพอากาศ (2026)',
+        kpi3_desc: 'แรงจูงใจอันดับ 1 คือช่วยประหยัดเงิน (54%)',
+        kpi4_title: 'วางแผนปรับพื้นที่จัดเก็บ (2026)',
+        kpi4_desc: 'วางแผนอัปเดต Storage ใน 6 เดือน และ 26% วางแผนรีโนเวต',
+        ov_table_title: 'เส้นทางวิวัฒนาการ Life at Home (2020–2026)',
+        ov_table_sub: 'เปรียบเทียบขอบเขตการสำรวจ กลุ่มตัวอย่าง และธีมหลักของรายงานทั้ง 7 ฉบับ',
+        ov_badge: 'ระวัง: ปี 2020–2024 เป็นฉบับ Estonia+Global / ปี 2025 เป็น Sleep Report',
+        th_year: 'ปี', th_edition: 'ชื่อรายงาน / ฉบับ', th_sample: 'ผู้สำรวจ & กลุ่มตัวอย่าง', th_highlight: 'ประเด็นเด่นสำหรับ Visualization',
+        needs_title: 'วิวัฒนาการ 8 Emotional Needs (Global 31 ประเทศ)',
+        needs_sub: 'ปรับฐานมาตรฐานเดียวกันในปี 2023 → 2024 → 2025 (จากรายงานปี 2026)',
+        btn_bar: 'กราฟแท่ง', btn_line: 'กราฟเส้น',
+        gap_title: 'Need Gaps ปี 2026 แยกตามกลุ่มชีวิต',
+        gap_sub: 'ช่องว่างระหว่าง "ความสำคัญ" กับ "ประสบการณ์จริง" (%)',
+        gap_filter_lbl: 'เลือกกลุ่มผู้บริโภค (Segmentation Filter):',
+        concerns_title: 'ความกังวลหลักของคนทั่วโลก (2023–2025)',
+        concerns_sub: 'สัดส่วนผู้ตอบที่เลือกเป็นความกังวลอันดับต้นๆ (% Top Concerns — ฐาน Global)',
+        c22_title: 'ฐานอ้างอิงปี 2022 (มาตรวัดต่างกัน)',
+        c22_desc: 'ปี 2022 ใช้คำถามระดับความกังวล (% Concerned) จึงไม่ควรพล็อตลงแกนเดียวกับปี 2023–2025 แต่ใช้เทียบลำดับความสำคัญได้:',
+        c22_note: '<strong>จุดเปลี่ยนสำคัญ:</strong> สภาพอากาศสุดขั้วเพิ่มจาก 16% (2023) เป็น 19% (2025) และความแตกแยกทางสังคมเพิ่มจาก 17% เป็น 20%',
+        ideal_title: 'นิยาม "บ้านในอุดมคติ" (A home that helps me...)',
+        ideal_sub: 'เปรียบเทียบข้อมูล Global ที่เทียบตรงกันได้ในปี 2022, 2023 และ 2026',
+        ideal_toggle: 'แสดงบริบทยุคล็อกดาวน์ (2020–2021)',
+        ld20_title: 'ปี 2020 — พื้นที่ที่อยากปรับปรุงช่วงล็อกดาวน์ (Global)',
+        ld20_list: '<li>• พื้นที่สำหรับงานอดิเรก (Space for hobbies): <strong>38%</strong></li><li>• สวนส่วนตัว / พื้นที่กลางแจ้ง (Private garden/outdoor): <strong>35%</strong></li><li>• มุมทำงาน / อ่านหนังสือ (Study/home working): <strong>33%</strong></li><li>• เปิดรับการย้ายออกไกลจากที่ทำงานเพื่อบ้านที่ดีกว่า: <strong>47%</strong></li>',
+        ld21_title: 'ปี 2021 — ปัจจัยที่สำคัญขึ้นหลังล็อกดาวน์ (Global)',
+        ld21_list: '<li>• อยู่ใกล้ครอบครัวและเพื่อน (Proximity to friends &amp; family): <strong>36%</strong></li><li>• พื้นที่เพื่อความเป็นส่วนตัว (Space for privacy): <strong>35%</strong></li><li>• บ้านที่กว้างขวางขึ้น (Spacious home): <strong>31%</strong></li><li>• สวนส่วนตัวหรือระเบียง (Private garden/balcony): <strong>29%</strong></li>',
+        pos1_title: 'ความสุขกับบ้านปัจจุบัน vs มองบวกต่ออนาคต (Global)',
+        pos1_sub: 'แนวโน้มความเชื่อมั่นในช่วง 2 ปีข้างหน้า (2021–2026) และความพึงพอใจบ้านปัจจุบัน (2023–2026)',
+        pos2_title: 'เหตุการณ์ชีวิตที่กำหนดความสุขกับบ้าน (2026)',
+        pos2_sub: 'เปรียบเทียบ % มองบวกต่ออนาคตและ % พอใจชีวิตในบ้านตามกลุ่มบริบทชีวิต',
+        sleep1_title: 'IKEA Sleep Score 2025 (เต็ม 100 คะแนน)',
+        sleep1_sub: 'สำรวจ 55,221 คน ใน 57 ตลาด — <strong>ประเทศไทยได้ 65 คะแนน</strong> (สูงกว่าค่าเฉลี่ยโลก 63)',
+        sleep2_title: 'เจาะลึกความเหลื่อมล้ำ & พฤติกรรม',
+        btn_ineq: 'ความเหลื่อมล้ำ', btn_screens: 'หน้าจอบนเตียง',
+        sleep_note: '<strong>Global Sleep Gap:</strong> คนทั่วโลกนอนน้อยกว่าที่ต้องการเฉลี่ย <strong>1 ชม. 20 นาที</strong> และกลุ่มอายุ 18–24 ปีใช้มือถือบนเตียงสูงถึง <strong>86%</strong> (ค่าเฉลี่ยโลก 72%)',
+        sus1_title: 'ความยั่งยืนและสภาพภูมิอากาศในบ้าน (2026)',
+        sus1_sub: 'เลือกดูมิติ: พฤติกรรมที่ทำจริง / แรงจูงใจ / อุปสรรคหลัก',
+        btn_actions: 'สิ่งที่ทำจริง', btn_motiv: 'แรงจูงใจ', btn_barriers: 'อุปสรรค',
+        reno_title: 'การปรับบ้าน รีโนเวต และพื้นที่จัดเก็บ (2020–2026)',
+        reno_sub: 'จากปรับบ้านรับล็อกดาวน์ (40%) สู่จัดระเบียบ (60%) และแผนปรับ Storage ใน 6 เดือน (37%)',
+        footer_left: 'แหล่งข้อมูล: IKEA Life at Home Reports 2020–2026 (Ingka Group / Ipsos MORI / YouGov / GlobeScan)',
+        footer_right: 'จัดทำเพื่อประกอบการสอนวิชา IBM372 Consumer Behaviour • อ.ธรณินทร์ ขำรินทร์',
+        cav_title: 'ข้อควรระวังเชิงระเบียบวิธีวิจัย (Methodological Caveats)',
+        cav_p1: '<strong>1. ความแตกต่างของฉบับรายงาน (2020–2024 vs 2026):</strong> ไฟล์ปี 2020–2024 เป็นฉบับเอสโตเนีย/บอลติกที่มีตัวเลข Global ประกอบ ส่วนไฟล์ปี 2026 เป็นฉบับ Global มาตรฐานที่ปรับฐานย้อนหลังปี 2023–2024 ให้เป็น 31 ประเทศเดียวกัน',
+        cav_p2: '<strong>2. ปี 2025 เป็นรายงานเฉพาะด้านการนอนหลับ:</strong> ไฟล์ปี 2025 คือ <em>IKEA Sleep Report 2025</em> (57 ตลาด รวมไทย) ไม่ใช่แบบสอบถาม Tracker ประจำปี จึงจัดแสดงแยกเป็น Deep-Dive Module',
+        cav_p3: '<strong>3. การเปลี่ยนมาตรวัดความกังวล (2022 vs 2023–2025):</strong> ปี 2022 วัดสัดส่วนผู้ที่ "กังวล" (% Concerned) ขณะที่ปี 2023–2025 ให้เลือก "ความกังวลอันดับต้นๆ" (% Top Concerns) จึงแยกแสดงคนละกราฟเพื่อป้องกันการตีความผิดพลาด',
+        btn_ok: 'รับทราบ',
+        qa_title: 'โหมดสอบถามนิยาม & การตีความข้อมูล (Local Engine)',
+        qa_sub: 'ทำงานแบบ Anonymous 100% ภายในเบราว์เซอร์ • ไม่ต้องล็อกอิน • ไม่ใช้ API เสียเงิน • อ้างอิงข้อมูลจริง 2020–2026',
+        qa_clear: 'ล้างแชต',
+        qa_quick_lbl: 'คำถามยอดนิยม (คลิกเพื่อประมวลผลทันที):',
+        qa_send: 'ถาม',
+        qa_placeholder: 'พิมพ์คำถาม เช่น Need Gap คืออะไร? หรือ ตีความ Sleep Score ไทย 65 อย่างไร?',
+        qa_welcome: 'สวัสดีครับ! ผมคือ <strong>ผู้ช่วยนิยามและตีความข้อมูลในตัวเว็บ (Anonymous Local Engine)</strong> ทำงานทันทีโดยไม่ต้องใช้ API Key หรือสมัครสมาชิก ลองคลิกคำถามด้านบน หรือพิมพ์ข้อสงสัยเกี่ยวกับตัวชี้วัดและทฤษฎี IBM372 ได้เลยครับ'
+      },
+      en: {
+        hdrTitle: 'IKEA Life at Home Trends Dashboard (2020–2026)',
+        hdrSubtitle: 'IBM372 Consumer Behaviour (AY 2027) • Instructor Exemplar by Aj. Tuaranin Khamrin (Payap University)',
+        qaBtnLabel: 'Ask Definitions & Insights',
+        caveatBtnLabel: 'Data Caveats (7 Reports)',
+        fabQaLabel: 'Data Interpreter (Anonymous)',
+        tab_overview: '7-Year Overview',
+        tab_needs: '1. Emotional Needs',
+        tab_concerns: '2. Main Concerns',
+        tab_ideal: '3. Ideal Home',
+        tab_positivity: '4. Positivity & Outlook',
+        tab_sleep: '5. Sleep Report (2025)',
+        tab_sustainability: '6. Climate & Renovation',
+        kpi1_title: '#1 Emotional Need (2025)',
+        kpi1_desc: '<strong>Comfort</strong> rose from 80% (2023), yet still shows a 27% gap',
+        kpi2_title: 'Thailand IKEA Sleep Score',
+        kpi2_desc: 'Above global avg (63); 71% view sleep as a greatest joy',
+        kpi3_title: 'Taking Climate Action (2026)',
+        kpi3_desc: '#1 motivator is saving money (54%)',
+        kpi4_title: 'Plan Storage Update (2026)',
+        kpi4_desc: 'Updating storage within 6 months; 26% plan renovation',
+        ov_table_title: 'Evolution of Life at Home Reports (2020–2026)',
+        ov_table_sub: 'Comparing survey scope, sample sizes, and headline themes across all 7 editions',
+        ov_badge: 'Caution: 2020–2024 are Estonia+Global editions / 2025 is Sleep Special',
+        th_year: 'Year', th_edition: 'Report Title / Edition', th_sample: 'Survey Partner & Sample', th_highlight: 'Key Visualization Highlights',
+        needs_title: '8 Emotional Needs Evolution (Global 31 Countries)',
+        needs_sub: 'Standardized baseline for 2023 → 2024 → 2025 (from 2026 Global Report)',
+        btn_bar: 'Bar Chart', btn_line: 'Line Chart',
+        gap_title: '2026 Need Gaps by Life Segment',
+        gap_sub: 'Gap between "Importance" and "Felt Often in Reality" (%)',
+        gap_filter_lbl: 'Select Consumer Segment (Segmentation Filter):',
+        concerns_title: 'Global Main Concerns Around Life at Home (2023–2025)',
+        concerns_sub: 'Share selecting each issue among top concerns (% Top Concerns — Global)',
+        c22_title: '2022 Baseline Reference (Different Scale)',
+        c22_desc: '2022 measured "% Concerned" rather than Top Concerns, so it is plotted separately for ranking context:',
+        c22_note: '<strong>Key Shift:</strong> Extreme weather concern rose from 16% (2023) to 19% (2025), and social divisions rose from 17% to 20%.',
+        ideal_title: 'Ideal Home Priorities ("A home that helps me...")',
+        ideal_sub: 'Directly comparable Global series across 2022, 2023, and 2026',
+        ideal_toggle: 'Show 2020–2021 Lockdown Baseline',
+        ld20_title: '2020 — Top Spaces to Improve in Lockdown (Global)',
+        ld20_list: '<li>• Space for hobbies: <strong>38%</strong></li><li>• Private garden / outdoor space: <strong>35%</strong></li><li>• Study / home working space: <strong>33%</strong></li><li>• Open to moving further from work for a better home: <strong>47%</strong></li>',
+        ld21_title: '2021 — Features Growing in Importance (Global)',
+        ld21_list: '<li>• Proximity to friends &amp; family: <strong>36%</strong></li><li>• Space for privacy: <strong>35%</strong></li><li>• Spacious home: <strong>31%</strong></li><li>• Private garden or balcony: <strong>29%</strong></li>',
+        pos1_title: 'Current Home Positivity vs. 2-Year Future Outlook (Global)',
+        pos1_sub: 'Confidence in the next 2 years (2021–2026) and current home satisfaction (2023–2026)',
+        pos2_title: 'Life Events Shaping Home Positivity & Optimism (2026)',
+        pos2_sub: 'Comparing % optimistic about future and % positive about current home by context',
+        sleep1_title: 'IKEA Sleep Score 2025 (0–100 Scale)',
+        sleep1_sub: '55,221 respondents across 57 markets — <strong>Thailand scores 65</strong> (above Global avg 63)',
+        sleep2_title: 'Sleep Inequality & Bedroom Screens',
+        btn_ineq: 'Inequality', btn_screens: 'Screens in Bed',
+        sleep_note: '<strong>Global Sleep Gap:</strong> People average <strong>1 hr 20 min</strong> less sleep than desired; <strong>86%</strong> of ages 18–24 use phones in bed (Global avg 72%).',
+        sus1_title: 'Climate Action & Sustainability at Home (2026)',
+        sus1_sub: 'Switch views: Actual Home Actions / Motivators / Main Barriers',
+        btn_actions: 'Actions', btn_motiv: 'Motivators', btn_barriers: 'Barriers',
+        reno_title: 'Home Adaptation, Renovation & Storage Behavior (2020–2026)',
+        reno_sub: 'From lockdown changes (40%) to reorganizing (60%) and 6-month storage updates (37%)',
+        footer_left: 'Sources: IKEA Life at Home Reports 2020–2026 (Ingka Group / Ipsos MORI / YouGov / GlobeScan)',
+        footer_right: 'Prepared for IBM372 Consumer Behaviour • Aj. Tuaranin Khamrin, Payap University',
+        cav_title: 'Methodological Caveats Across the 7 Reports',
+        cav_p1: '<strong>1. Edition Scope (2020–2024 vs. 2026):</strong> 2020–2024 files are Estonia/Baltics editions with Global benchmarks, while 2026 is a Global edition standardizing 2023–2024 trends to the exact same 31 countries.',
+        cav_p2: '<strong>2. 2025 Is a Dedicated Sleep Report:</strong> The 2025 file is the <em>IKEA Sleep Report 2025</em> (57 markets incl. Thailand), not the annual tracker, so it is presented as a standalone deep-dive.',
+        cav_p3: '<strong>3. Concern Scale Change (2022 vs. 2023–2025):</strong> 2022 asked "% Concerned" while 2023–2025 asked for "Top Concerns," so they are separated to prevent misleading trend lines.',
+        btn_ok: 'Got it',
+        qa_title: 'Data Definition & Interpretation Assistant (Local Engine)',
+        qa_sub: '100% Anonymous In-Browser Engine • No Login • Zero API Cost • Grounded in 2020–2026 Reports',
+        qa_clear: 'Clear',
+        qa_quick_lbl: 'Quick Questions (Click to interpret immediately):',
+        qa_send: 'Ask',
+        qa_placeholder: 'Ask e.g. What is a Need Gap? or How to interpret Thailand Sleep Score 65?',
+        qa_welcome: 'Hello! I am the <strong>Built-in Anonymous Data Interpreter</strong>. I run locally in your browser with zero API keys or logins required. Click a quick question above or type any metric, caveat, or IBM372 theory question!'
+      }
+    };
+
+    const OVERVIEW_ROWS = [
+      { y: '2020', cls: 'text-[#0058A3]', ed: 'The Whole Life at Home (Estonia + Global)',
+        s_th: 'Ipsos MORI • 1,000 คนในเอสโตเนีย (18–50 ปี) + Global', s_en: 'Ipsos MORI • 1,000 Estonia (18–50) + Global',
+        h_th: '40% ปรับบ้านช่วงล็อกดาวน์; 47% เปิดรับย้ายไกลที่ทำงาน', h_en: '40% made lockdown changes; 47% open to moving further from work' },
+      { y: '2021', cls: 'text-[#0058A3]', ed: 'Balance Starts at Home (Estonia + Global)',
+        s_th: 'YouGov • 34,000+ Global (1,015 เอสโตเนีย)', s_en: 'YouGov • 34,000+ Global (1,015 Estonia)',
+        h_th: '60% จัดระเบียบบ้านใหม่; การนอน #1 สุขภาพจิต (55%); มองบวกอนาคต 38%', h_en: '60% reorganized home; Sleep #1 mental wellbeing (55%); Outlook 38%' },
+      { y: '2022', cls: 'text-[#0058A3]', ed: 'Make yourself at home (Estonia + Global)',
+        s_th: 'YouGov • 37,405 คน / 37 ประเทศ', s_en: 'YouGov • 37,405 adults / 37 countries',
+        h_th: 'ขยายเป็น 7 Needs; วิกฤตค่าครองชีพกระทบรีโนเวต (35%); บ้านยั่งยืน 19%', h_en: 'Expanded to 7 Needs; Cost of living hits reno (35%); Sustainable home 19%' },
+      { y: '2023', cls: 'text-[#0058A3]', ed: 'Life at Home Report 2023 (Estonia + Global)',
+        s_th: 'YouGov • 37,428 คน / 38 ประเทศ', s_en: 'YouGov • 37,428 interviews / 38 countries',
+        h_th: 'เปิดตัว 8 Needs; บ้านช่วยให้ประหยัดเงินพุ่ง 22%→32%; พอใจบ้าน 60%', h_en: 'Launched 8 Needs; Save money jumped 22%→32%; Home positivity 60%' },
+      { y: '2024', cls: 'text-[#0058A3]', ed: 'Bring joy home (Estonia / Baltics)',
+        s_th: '38,630 คน / 39 ประเทศ (บอลติก 3,037)', s_en: '38,630 adults / 39 countries (Baltics 3,037)',
+        h_th: 'เจาะลึก Enjoyment Gap (34% EE / 37% Baltics); นอนหลับ #1 สุขภาพกาย-จิต', h_en: 'Enjoyment Gap deep-dive (34% EE / 37% Baltics); Sleep #1 physical/mental' },
+      { y: '2025', cls: 'text-amber-700', rowBg: 'bg-amber-50/40', ed: 'IKEA Sleep Report: Sleep uncovered',
+        s_th: 'GlobeScan • 55,221 คน / 57 ตลาด (รวมไทย)', s_en: 'GlobeScan • 55,221 across 57 markets (incl. Thailand)',
+        h_th: 'IKEA Sleep Score (ไทย 65 vs โลก 63); 72% เล่นมือถือบนเตียง (18–24 ปี: 86%)', h_en: 'Sleep Score (Thailand 65 vs Global 63); 72% phone in bed (18–24: 86%)' },
+      { y: '2026', cls: 'text-[#004B8D]', rowBg: 'bg-blue-50/40', ed: 'Moving pieces (Global Standardized)',
+        s_th: 'YouGov 31,689 (31 ปท.) + GlobeScan 30,701 (30 ปท.)', s_en: 'YouGov 31,689 (31 mkts) + GlobeScan 30,701 (30 mkts)',
+        h_th: 'ฐานเทียบย้อนหลัง 2023–2025 มาตรฐานเดียวกัน; Control Gap 29%; Climate 83%', h_en: 'Standardized 2023–2025 baseline; Control Gap 29%; Climate action 83%' }
+    ];
+
+    const GAP_SEGMENTS = {
+      global: { th: 'ค่าเฉลี่ยโลก (Global Average)', en: 'Global Average', data: [29, 27, 23],
+        i_th: 'ค่าเฉลี่ยโลกมีช่องว่างสูงสุดที่ Control (29%) รองลงมาคือ Comfort (27%) และ Security (23%)',
+        i_en: 'Globally, Control shows the widest gap (29%), followed by Comfort (27%) and Security (23%).' },
+      flat_share: { th: 'แชร์บ้านอยู่ร่วมกับผู้อื่น (Flat Share)', en: 'Flat Share (Living Situation)', data: [43, 39, 23],
+        i_th: 'กลุ่มแชร์บ้านมีช่องว่างด้าน Control พุ่งถึง 43% และ Comfort 39% (Security ใช้อ้างอิงค่าเฉลี่ยโลก 23%)',
+        i_en: 'Flat-sharers face the sharpest Control gap (43%) and Comfort gap (39%); Security shown at 23% global benchmark.' },
+      college: { th: 'เพิ่งเริ่มเรียนมหาวิทยาลัย (Started College)', en: 'Started College', data: [39, 33, 25],
+        i_th: 'นักศึกษาที่เพิ่งเข้ามหาวิทยาลัยเผชิญ Control Gap สูงถึง 39% และ Comfort Gap 33%',
+        i_en: 'Students starting college experience a 39% Control gap and 33% Comfort gap.' },
+      breakup: { th: 'เพิ่งยุติความสัมพันธ์ (Ended Relationship)', en: 'Ended Relationship', data: [35, 36, 29],
+        i_th: 'ผู้ที่เพิ่งเลิกราเผชิญ Comfort Gap สูงสุดในกลุ่มเหตุการณ์ชีวิต (36%) และ Security Gap 29%',
+        i_en: 'Those ending a relationship report the highest Comfort (36%) and Security (29%) gaps.' },
+      laid_off: { th: 'เพิ่งถูกเลิกจ้าง (Got Laid Off)', en: 'Got Laid Off', data: [36, 33, 27],
+        i_th: 'การถูกเลิกจ้างทำให้ช่องว่าง Control (36%) และ Security (27%) กว้างขึ้นอย่างมีนัยสำคัญ',
+        i_en: 'Job loss widens Control (36%) and Security (27%) gaps considerably.' },
+      parents: { th: 'ย้ายกลับไปอยู่กับพ่อแม่ (Moved Back w/ Parents)', en: 'Moved Back with Parents', data: [36, 32, 27],
+        i_th: 'การย้ายกลับบ้านพ่อแม่กระทบ Control Gap ถึง 36% และลดความสุขกับบ้านเหลือ 53%',
+        i_en: 'Moving back with parents creates a 36% Control gap and lowers home positivity to 53%.' },
+      low_inc: { th: 'รายได้น้อย (Lower Income)', en: 'Lower Income', data: [29, 29, 26],
+        i_th: 'กลุ่มรายได้น้อยมี Security Gap (26%) สูงกว่ากลุ่มรายได้สูง (19%) ถึง 7 จุดเปอร์เซ็นต์',
+        i_en: 'Lower-income households face a 26% Security gap—7 percentage points higher than higher-income peers (19%).' },
+      mid_inc: { th: 'รายได้ปานกลาง (Middle Income)', en: 'Middle Income', data: [29, 27, 23],
+        i_th: 'กลุ่มรายได้ปานกลางสอดคล้องกับค่าเฉลี่ยโลกในทุกมิติ (29% / 27% / 23%)',
+        i_en: 'Middle-income households mirror the global average across all three essentials (29% / 27% / 23%).' },
+      high_inc: { th: 'รายได้สูง (Higher Income)', en: 'Higher Income', data: [28, 25, 19],
+        i_th: 'แม้รายได้สูงจะมี Security Gap ต่ำลง (19%) แต่ Control Gap ยังคงสูงใกล้เคียงทุกกลุ่ม (28%)',
+        i_en: 'Higher income reduces the Security gap (19%), yet the Control gap remains nearly unchanged (28%).' }
+    };
+
+    const C22_ITEMS = [
+      { th: 'เศรษฐกิจประเทศ', en: 'Country economy', v: 66, c: 'bg-[#0058A3]' },
+      { th: 'การเงินครัวเรือน', en: 'Household finances', v: 61, c: 'bg-[#0058A3]' },
+      { th: 'การเปลี่ยนแปลงสภาพภูมิอากาศ', en: 'Climate change', v: 56, c: 'bg-emerald-600' },
+      { th: 'มาตรฐานการครองชีพ', en: 'Standard of living', v: 55, c: 'bg-amber-500' },
+      { th: 'สุขภาพและสุขภาวะส่วนบุคคล', en: 'Personal health & wellbeing', v: 48, c: 'bg-rose-500' },
+      { th: 'สถานการณ์ที่อยู่อาศัย', en: 'Housing situation', v: 38, c: 'bg-slate-500' }
+    ];
+
+    // ================= ANONYMOUS LOCAL KNOWLEDGE BASE (ZERO API) =================
+    const KB = [
+      {
+        id: 'need_gap',
+        keys: ['need gap', 'gap', 'ช่องว่าง', 'control', 'comfort', 'security', 'emotional', '8 needs', 'ความต้องการ'],
+        q_th: 'Need Gap คืออะไร และตีความอย่างไร?',
+        q_en: 'What is a Need Gap and how do we interpret it?',
+        a_th: '<strong>นิยาม:</strong> <em>Need Gap</em> คือช่องว่างระหว่างสัดส่วนผู้บริโภคที่ระบุว่าความต้องการนั้น "สำคัญ" กับสัดส่วนที่ "สัมผัสได้จริงเป็นประจำในบ้าน" (วัดจาก 8 Emotional Needs ในรายงานปี 2026 ฐาน 31 ประเทศ)<br><strong>การตีความเชิงกลยุทธ์:</strong> ปี 2026 ช่องว่างกว้างที่สุดคือ <strong>Control (29%)</strong> (สำคัญ 74% แต่ได้จริง 59%), <strong>Comfort (27%)</strong> และ <strong>Security (23%)</strong> โดยเฉพาะกลุ่ม <strong>แชร์บ้าน (Flat Share)</strong> มี Control Gap สูงถึง <strong>43%</strong> สะท้อนโอกาสทางธุรกิจสำหรับเฟอร์นิเจอร์แบบโมดูลาร์และพื้นที่จัดเก็บส่วนตัวที่ช่วยให้ผู้เช่าควบคุมพื้นที่ของตนเองได้มากขึ้น',
+        a_en: '<strong>Definition:</strong> A <em>Need Gap</em> measures the shortfall between consumers who rate an emotional need as "important" versus those who "experience it often at home" (standardized 31-country baseline, 2026 Report).<br><strong>Interpretation:</strong> Globally, <strong>Control (29%)</strong> has the widest gap (74% important vs. 59% felt often), followed by <strong>Comfort (27%)</strong> and <strong>Security (23%)</strong>. Among <strong>flat-sharers</strong>, the Control gap spikes to <strong>43%</strong>—signaling strong demand for affordable modular storage and personal-space solutions.'
+      },
+      {
+        id: 'sleep_thailand',
+        keys: ['sleep', 'นอน', 'ไทย', 'thailand', '65', 'score', 'มือถือ', 'หน้าจอ', 'screen', '18-24', '2025'],
+        q_th: 'ตีความ IKEA Sleep Score ประเทศไทย (65) อย่างไร?',
+        q_en: 'How should we interpret Thailand’s Sleep Score (65)?',
+        a_th: '<strong>นิยาม:</strong> <em>IKEA Sleep Score (0–100)</em> จากรายงานพิเศษปี 2025 (57 ตลาด, n=55,221) คำนวณจาก 5 ปัจจัย ได้แก่ คุณภาพการนอน, ระยะเวลา, ความเร็วในการหลับ, ความต่อเนื่อง และความสดชื่นตอนตื่น<br><strong>การตีความ:</strong> <strong>ประเทศไทยได้ 65 คะแนน</strong> สูงกว่าค่าเฉลี่ยโลก (63) และสูงกว่ากลุ่มยุโรปเหนืออย่างนอร์เวย์ (56) หรือสวีเดน (57) แต่อยู่ต่ำกว่าจีน (74) และอินโดนีเซีย (71) โดยคนไทย <strong>71%</strong> ยกให้การนอนเป็นความสุขสูงสุดของชีวิต (อันดับ 2 ของโลก) จุดที่น่าห่วงคือกลุ่มวัยรุ่น/นักศึกษา (18–24 ปี) ทั่วโลกใช้มือถือบนเตียงถึง <strong>86%</strong> ซึ่งขัดแย้งกับความต้องการพักผ่อน',
+        a_en: '<strong>Definition:</strong> The <em>IKEA Sleep Score (0–100)</em> from the 2025 Sleep Report (57 markets, n=55,221) combines 5 pillars: sleep quality, duration, drift-off time, uninterrupted flow, and wake-up state.<br><strong>Interpretation:</strong> <strong>Thailand scores 65</strong>—above the global average (63) and Western markets like Norway (56) or Sweden (57), though behind Mainland China (74) and Indonesia (71). Notably, <strong>71%</strong> in Thailand view sleep as one of life’s greatest joys (#2 globally), yet <strong>86%</strong> of ages 18–24 use phones in bed.'
+      },
+      {
+        id: 'caveat_scope',
+        keys: ['caveat', 'ข้อควรระวัง', 'estonia', 'เอสโตเนีย', '2022', '2025', 'ฐานข้อมูล', 'พล็อต', 'ระเบียบวิธี', 'method', 'scale', 'มาตรวัด'],
+        q_th: 'ทำไมปี 2020–2026 จึงมีข้อควรระวังก่อนพล็อตกราฟ?',
+        q_en: 'Why are there methodological caveats across 2020–2026?',
+        a_th: '<strong>3 ข้อควรระวังสำคัญ:</strong><br>1) <strong>ฉบับรายงานต่างกัน:</strong> ปี 2020–2024 เป็นฉบับ Estonia/Baltics ที่มีตัวเลข Global ประกอบ ส่วนปี 2026 เป็นฉบับ Global มาตรฐานที่ปรับฐานย้อนหลังปี 2023–2024 ให้เป็น <strong>31 ประเทศเดียวกัน</strong><br>2) <strong>ปี 2025 ไม่ใช่ Tracker ประจำปี:</strong> เป็นรายงานพิเศษ <em>IKEA Sleep Report</em> (57 ตลาด) จึงต้องแยกเป็น Deep-Dive<br>3) <strong>มาตรวัดความกังวลเปลี่ยน:</strong> ปี 2022 ถาม "% Concerned" (เช่น การเงิน 61%) แต่ปี 2023–2025 ถาม "Top Concerns" (40%→35%→37%) จึงห้ามพล็อตลงแกนเดียวกันโดยตรง',
+        a_en: '<strong>3 Key Methodological Caveats:</strong><br>1) <strong>Edition Scope:</strong> 2020–2024 PDFs are Estonia/Baltics editions with Global figures, whereas 2026 is a Global edition that standardizes 2023–2024 back-data to the exact same <strong>31 countries</strong>.<br>2) <strong>2025 Is a Sleep Special:</strong> It is not the annual tracker, so treat it as a dedicated module.<br>3) <strong>Concern Scale Shift:</strong> 2022 measured "% Concerned" (e.g., 61% finances), while 2023–2025 measured "Top Concerns" (40%→35%→37%)—never merge them on one Y-axis.'
+      },
+      {
+        id: 'ibm372_theory',
+        keys: ['ibm372', 'ทฤษฎี', 'theory', 'maslow', 'ajzen', 'tpb', 'lemon', 'verhoef', 'davis', 'tam', 'bass', 'nist', 'rubric', 'portfolio'],
+        q_th: 'เชื่อมโยงข้อมูลนี้กับทฤษฎีวิชา IBM372 อย่างไร?',
+        q_en: 'How does this dashboard link to IBM372 theories?',
+        a_th: '<strong>การเชื่อมโยง 5 ทฤษฎีหลักใน TQF3 IBM372:</strong><br>• <strong>Maslow / Motivation:</strong> ใช้ 8 Emotional Needs และ Control Gap (29% / 43% แชร์บ้าน)<br>• <strong>Ajzen (1991) TPB:</strong> อธิบายช่องว่างทัศนคติ-พฤติกรรมด้านสิ่งแวดล้อม (83% ลงมือทำ แต่ 44% ไม่รู้วิธีที่ได้ผล และ 41% ติดเรื่องต้นทุน)<br>• <strong>Lemon &amp; Verhoef (2016):</strong> แปลง Sleep Gap (1 ชม. 20 นาที) และมือถือบนเตียง (86%) เป็น Customer Journey 5 ขั้น<br>• <strong>Bass (1969) Diffusion:</strong> เทียบไฟประหยัดพลังงาน (74% Late Majority) กับ Smart Energy Tech (26% Early Adopters)<br>• <strong>NIST AI RMF 1.0:</strong> ฝึกตรวจสอบตัวเลขที่ AI สรุปเทียบกับ PDF ต้นฉบับ (เช่น แยก Sleep Score ไทย 65 ออกจาก 70% Global Sleep Joy)',
+        a_en: '<strong>Linking to 5 Core IBM372 TQF3 Theories:</strong><br>• <strong>Maslow / Motivation:</strong> Map the 8 Emotional Needs and Control Gap (29% global; 43% flat-share).<br>• <strong>Ajzen (1991) TPB:</strong> Explain the green attitude–behavior gap (83% acting vs. 44% clarity barrier &amp; 41% cost barrier).<br>• <strong>Lemon &amp; Verhoef (2016):</strong> Trace the 5-stage journey from sleep deficit (1h 20m) &amp; mobile bed browsing (86%) to modular purchase.<br>• <strong>Bass (1969) Diffusion:</strong> Contrast LED lighting (74%) vs. Smart energy tech (26%).<br>• <strong>NIST AI RMF 1.0:</strong> Audit AI claims directly against original PDFs (e.g., separating Thailand’s 65 Sleep Score from 70% global sleep joy).'
+      },
+      {
+        id: 'sustainability_reno',
+        keys: ['climate', 'ยั่งยืน', 'sustainability', 'สิ่งแวดล้อม', 'ประหยัด', 'barrier', 'อุปสรรค', 'แรงจูงใจ', 'renovat', 'รีโนเวต', 'storage', 'จัดเก็บ'],
+        q_th: 'ตีความเทรนด์ความยั่งยืนและการรีโนเวตปี 2026 อย่างไร?',
+        q_en: 'How to interpret 2026 sustainability & renovation trends?',
+        a_th: '<strong>ความยั่งยืน (2026):</strong> แม้ <strong>83%</strong> ลงมือทำเพื่อสภาพอากาศและ 81% พร้อมทำเพิ่ม แต่แรงจูงใจอันดับ 1 ไม่ใช่ความรักโลกเพียงอย่างเดียว แต่คือ <strong>ช่วยประหยัดเงิน (54%)</strong> ส่วนอุปสรรคหลักคือขาดการสนับสนุนจากรัฐ (46%), ไม่รู้วิธีที่ได้ผลสูงสุด (44%) และต้นทุนสูง (41%)<br><strong>การรีโนเวต &amp; จัดเก็บ:</strong> ผู้บริโภคหันมาปรับบ้านแบบประหยัดงบ โดย <strong>37%</strong> วางแผนอัปเดต Storage ใน 6 เดือน และกลุ่มรีโนเวตนิยมปรับพื้นผิวผนัง (54%) หรือตกแต่งย่อย (35%) มากกว่าการรื้อโครงสร้างใหญ่',
+        a_en: '<strong>Sustainability (2026):</strong> While <strong>83%</strong> act on climate and 81% want to do more, the #1 motivator is <strong>saving money (54%)</strong>. Main barriers are lack of government support (46%), unclear high-impact actions (44%), and cost (41%).<br><strong>Renovation &amp; Storage:</strong> Consumers favor low-cost, modular upgrades—<strong>37%</strong> plan storage updates within 6 months, and renovators prioritize wall surfaces (54%) and minor soft decor (35%).'
+      },
+      {
+        id: 'positivity_ideal',
+        keys: ['ideal', 'อุดมคติ', 'unwind', 'พักผ่อน', 'hobby', 'งานอดิเรก', 'positivity', 'ความสุข', 'อนาคต', 'outlook', 'breakup', 'เกษียณ', 'พ่อแม่'],
+        q_th: 'เหตุการณ์ชีวิตส่งผลต่อความสุขกับบ้านอย่างไร?',
+        q_en: 'How do life events affect home positivity & future outlook?',
+        a_th: '<strong>นิยามบ้านในอุดมคติ (2026):</strong> 3 อันดับแรกคือ พักผ่อน/ผ่อนคลาย (<strong>56%</strong>), เป็นตัวของตัวเอง (<strong>39%</strong>) และพื้นที่งานอดิเรก (<strong>38%</strong> พุ่งขึ้น +9pp จากปี 2022)<br><strong>ผลของเหตุการณ์ชีวิต:</strong> ค่าเฉลี่ยโลกมองบวกต่ออนาคต 2 ปีข้างหน้าที่ <strong>48%</strong> (ฟื้นจาก 38% ในปี 2021) และพอใจบ้านปัจจุบัน <strong>63%</strong> แต่ตัวเลขจะพุ่งสูงในกลุ่มบ้านสนุกสนาน (77%), บ้านยั่งยืน (75%), ซื้อบ้านแรก (70%) และลดลงชัดในกลุ่มเพิ่งเลิกรา (54%), ย้ายกลับอยู่กับพ่อแม่ (53%) หรือเพิ่งเกษียณ (41%)',
+        a_en: '<strong>Ideal Home (2026):</strong> Top priorities are unwinding/relaxing (<strong>56%</strong>), being my true self (<strong>39%</strong>), and hobby space (<strong>38%</strong>, up +9pp since 2022).<br><strong>Life-Event Impact:</strong> Global 2-year optimism recovered from 38% (2021) to <strong>48%</strong> (2026), and current home positivity sits at <strong>63%</strong>—rising sharply for playful homes (77%), sustainable homes (75%), and first-time buyers (70%), while dipping after breakups (54%), moving back with parents (53%), or retirement (41%).'
+      },
+      {
+        id: 'anonymous_mode',
+        keys: ['anonymous', 'api', 'ฟรี', 'free', 'membership', 'สมาชิก', 'ระบบ', 'ทำงานยังไง', 'how does', 'offline', 'local'],
+        q_th: 'โหมดถาม-ตอบนี้ทำงานแบบ Anonymous ได้อย่างไร?',
+        q_en: 'How does this Anonymous Local Q&A work without an API?',
+        a_th: '<strong>การทำงานแบบ 100% Client-Side (Anonymous):</strong> ระบบนี้ใช้ <em>Local Knowledge &amp; Keyword-Scoring Engine</em> ที่ฝังอยู่ในโค้ด JavaScript ของหน้าเว็บโดยตรง ไม่มีการส่งข้อมูลออกไปหา API ภายนอก ไม่ต้องใช้ API Key ไม่ต้องล็อกอินสมาชิก Google/OpenAI และไม่เสี่ยงโควตาหมดหรือโดนบล็อกเมื่อฝังใน Google Sites เหมาะอย่างยิ่งสำหรับเปิดให้นักศึกษาใช้งานร่วมกันในห้องเรียน',
+        a_en: '<strong>100% Client-Side (Anonymous):</strong> This assistant runs a built-in <em>Local Knowledge &amp; Keyword-Scoring Engine</em> directly inside browser JavaScript—zero external API calls, zero API keys, zero membership logins, and zero quota failures when embedded in Google Sites.'
+      }
+    ];
+
+    function answerQuestion(rawQuery) {
+      const q = (rawQuery || '').toLowerCase().trim();
+      if (!q) return null;
+      let best = null;
+      let bestScore = 0;
+
+      for (const item of KB) {
+        let score = 0;
+        for (const k of item.keys) {
+          if (q.includes(k.toLowerCase())) {
+            score += k.length > 4 ? 3 : 2;
+          }
+        }
+        // Check token overlap with sample questions
+        const sample = (item.q_th + ' ' + item.q_en).toLowerCase();
+        const words = q.split(/\s+/).filter(w => w.length >= 2);
+        for (const w of words) {
+          if (sample.includes(w)) score += 1;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          best = item;
+        }
+      }
+
+      if (best && bestScore >= 2) {
+        return currentLang === 'th' ? best.a_th : best.a_en;
+      }
+      return currentLang === 'th'
+        ? 'ยังไม่พบหัวข้อที่ตรงกับคำค้นโดยตรงในฐานความรู้ 2020–2026 ครับ ลองถามด้วยคำสำคัญ เช่น <strong>Need Gap</strong>, <strong>Sleep Score ไทย</strong>, <strong>ข้อควรระวังฐานข้อมูล</strong>, <strong>ทฤษฎี IBM372</strong>, <strong>ความยั่งยืน</strong>, <strong>เหตุการณ์ชีวิต</strong> หรือคลิกปุ่มคำถามยอดนิยมด้านบนได้เลยครับ'
+        : 'I could not match that directly to a 2020–2026 metric. Try keywords such as <strong>Need Gap</strong>, <strong>Thailand Sleep Score</strong>, <strong>Methodological Caveats</strong>, <strong>IBM372 theories</strong>, <strong>Sustainability</strong>, or <strong>Life Events</strong>, or click any quick question above.';
+    }
+
+    function appendQaMessage(role, html) {
+      const box = document.getElementById('qaMessages');
+      const wrap = document.createElement('div');
+      wrap.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
+      const bubble = document.createElement('div');
+      bubble.className = role === 'user'
+        ? 'max-w-[85%] rounded-2xl rounded-br-sm bg-[#0058A3] text-white px-4 py-2.5 leading-relaxed'
+        : 'max-w-[90%] rounded-2xl rounded-bl-sm bg-slate-100 text-slate-800 border border-slate-200 px-4 py-3 leading-relaxed';
+      bubble.innerHTML = html;
+      wrap.appendChild(bubble);
+      box.appendChild(wrap);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderQuickPrompts() {
+      const container = document.getElementById('quickPromptsContainer');
+      container.innerHTML = '';
+      KB.slice(0, 5).forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'px-2.5 py-1.5 rounded-full bg-white hover:bg-blue-50 border border-slate-300 text-[11px] font-medium text-slate-700 transition cursor-pointer';
+        btn.textContent = currentLang === 'th' ? item.q_th : item.q_en;
+        btn.addEventListener('click', () => {
+          const text = currentLang === 'th' ? item.q_th : item.q_en;
+          appendQaMessage('user', text);
+          appendQaMessage('bot', currentLang === 'th' ? item.a_th : item.a_en);
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function resetQaChat() {
+      const box = document.getElementById('qaMessages');
+      box.innerHTML = '';
+      appendQaMessage('bot', I18N[currentLang].qa_welcome);
+    }
+
+    // ================= RENDERING & LANGUAGE SYNC =================
+    function destroyChart(id) {
+      if (charts[id]) {
+        charts[id].destroy();
+        delete charts[id];
+      }
+    }
+
+    function renderOverviewTable() {
+      const tbody = document.getElementById('overviewTableBody');
+      tbody.innerHTML = OVERVIEW_ROWS.map(r => `
+        <tr class="hover:bg-slate-50 ${r.rowBg || ''}">
+          <td class="py-2.5 px-3 font-bold ${r.cls}">${r.y}</td>
+          <td class="py-2.5 px-3 font-medium">${r.ed}</td>
+          <td class="py-2.5 px-3 text-slate-600">${currentLang === 'th' ? r.s_th : r.s_en}</td>
+          <td class="py-2.5 px-3">${currentLang === 'th' ? r.h_th : r.h_en}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderGapSelect() {
+      const sel = document.getElementById('gapSegmentSelect');
+      const prevVal = sel.value || 'global';
+      sel.innerHTML = Object.entries(GAP_SEGMENTS).map(([k, v]) =>
+        `<option value="${k}">${currentLang === 'th' ? v.th : v.en}</option>`
+      ).join('');
+      sel.value = prevVal;
+    }
+
+    function renderC22Bars() {
+      const box = document.getElementById('c22Bars');
+      box.innerHTML = C22_ITEMS.map(it => `
+        <div>
+          <div class="flex justify-between mb-1"><span>${currentLang === 'th' ? it.th : it.en}</span><span class="font-semibold">${it.v}%</span></div>
+          <div class="w-full bg-slate-100 h-2 rounded-full"><div class="${it.c} h-2 rounded-full" style="width:${it.v}%"></div></div>
+        </div>
+      `).join('');
+    }
+
+    function renderNeedsTrend(type = 'bar') {
+      destroyChart('needsTrend');
+      charts.needsTrend = new Chart(document.getElementById('needsTrendChart'), {
+        type,
+        data: {
+          labels: ['Comfort', 'Enjoyment', 'Security', 'Nurturing', 'Control', 'Accomplishment', 'Belonging', 'Aspirations'],
+          datasets: [
+            { label: '2023 (%)', data: [80, 80, 77, 76, 70, 71, 71, 71], backgroundColor: '#94A3B8', borderColor: '#64748B', borderWidth: 2, tension: 0.3 },
+            { label: '2024 (%)', data: [81, 80, 79, 76, 71, 71, 70, 70], backgroundColor: '#38BDF8', borderColor: '#0284C7', borderWidth: 2, tension: 0.3 },
+            { label: '2025 (%)', data: [86, 83, 82, 81, 74, 74, 73, 73], backgroundColor: '#0058A3', borderColor: '#004B8D', borderWidth: 2.5, tension: 0.3 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { min: 65, max: 90, ticks: { callback: v => v + '%' } } },
+          plugins: { legend: { position: 'top' } }
+        }
+      });
+    }
+
+    function renderNeedsGap(segKey = 'global') {
+      destroyChart('needsGap');
+      const seg = GAP_SEGMENTS[segKey] || GAP_SEGMENTS.global;
+      const segName = currentLang === 'th' ? seg.th : seg.en;
+      charts.needsGap = new Chart(document.getElementById('needsGapChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Control Gap', 'Comfort Gap', 'Security Gap'],
+          datasets: [{
+            label: segName + ' (%)',
+            data: seg.data,
+            backgroundColor: ['#0058A3', '#D97706', '#0F766E'],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, max: 50, ticks: { callback: v => v + '%' } } },
+          plugins: { legend: { display: false } }
+        }
+      });
+      document.getElementById('gapInsightBox').innerHTML = `<strong>Insight (${segName}):</strong> ${currentLang === 'th' ? seg.i_th : seg.i_en}`;
+    }
+
+    function renderConcerns() {
+      destroyChart('concerns');
+      const th = currentLang === 'th';
+      charts.concerns = new Chart(document.getElementById('concernsChart'), {
+        type: 'line',
+        data: {
+          labels: ['2023', '2024', '2025'],
+          datasets: [
+            { label: th ? 'การเงินครัวเรือน' : 'Household finances', data: [40, 35, 37], borderColor: '#0058A3', backgroundColor: '#0058A3', tension: 0.25, borderWidth: 3 },
+            { label: th ? 'สุขภาพกาย' : 'Physical health', data: [37, 35, 37], borderColor: '#0D9488', backgroundColor: '#0D9488', tension: 0.25, borderWidth: 2.5 },
+            { label: th ? 'เศรษฐกิจประเทศ' : 'Country economy', data: [32, 29, 31], borderColor: '#D97706', backgroundColor: '#D97706', tension: 0.25, borderWidth: 2.5 },
+            { label: th ? 'สุขภาพจิต' : 'Mental health', data: [26, 26, 28], borderColor: '#E11D48', backgroundColor: '#E11D48', tension: 0.25, borderWidth: 2.5 },
+            { label: th ? 'เวลาหน้าจอ' : 'Screen time', data: [21, 19, 20], borderColor: '#6366F1', backgroundColor: '#6366F1', tension: 0.25, borderWidth: 2 },
+            { label: th ? 'ความแตกแยกทางสังคม' : 'Social divisions', data: [17, 18, 20], borderColor: '#64748B', backgroundColor: '#64748B', tension: 0.25, borderWidth: 2 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { min: 10, max: 45, ticks: { callback: v => v + '%' } } },
+          plugins: { legend: { position: 'bottom' } }
+        }
+      });
+    }
+
+    function renderIdealHome() {
+      destroyChart('idealHome');
+      const th = currentLang === 'th';
+      charts.idealHome = new Chart(document.getElementById('idealHomeChart'), {
+        type: 'bar',
+        data: {
+          labels: th
+            ? ['พักผ่อน/ผ่อนคลาย', 'พื้นที่งานอดิเรก', 'ประหยัด/สร้างรายได้', 'แข็งแรงกาย-ใจ', 'กระชับความสัมพันธ์', 'เชื่อมโยงธรรมชาติ', 'ใช้ชีวิตยั่งยืน', 'พึ่งพาตนเองอาหาร/ไฟ']
+            : ['Unwind / relax', 'Space for hobbies', 'Save / make money', 'Stronger body/mind', 'Nurture connections', 'Connect w/ nature', 'Live sustainably', 'Self-sufficient'],
+          datasets: [
+            { label: '2022 (%)', data: [54, 29, 22, 27, 23, 24, 22, 23], backgroundColor: '#CBD5E1', borderRadius: 4 },
+            { label: '2023 (%)', data: [43, 29, 32, 30, 21, 25, 21, 19], backgroundColor: '#38BDF8', borderRadius: 4 },
+            { label: '2026 (%)', data: [56, 38, 31, 29, 26, 25, 21, 18], backgroundColor: '#0058A3', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, max: 65, ticks: { callback: v => v + '%' } } },
+          plugins: { legend: { position: 'top' } }
+        }
+      });
+    }
+
+    function renderPositivity() {
+      const th = currentLang === 'th';
+      destroyChart('positivityTrend');
+      charts.positivityTrend = new Chart(document.getElementById('positivityTrendChart'), {
+        type: 'line',
+        data: {
+          labels: ['2021', '2023', '2026'],
+          datasets: [
+            { label: th ? 'มองบวกต่ออนาคต (2 ปีข้างหน้า)' : 'Positive 2-Year Outlook', data: [38, 47, 48], borderColor: '#0058A3', backgroundColor: 'rgba(0,88,163,0.12)', fill: true, tension: 0.3, borderWidth: 3 },
+            { label: th ? 'พอใจชีวิตในบ้านปัจจุบัน' : 'Positive About Current Home', data: [null, 60, 63], borderColor: '#059669', backgroundColor: '#059669', tension: 0.3, borderWidth: 3, spanGaps: true }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { min: 30, max: 75, ticks: { callback: v => v + '%' } } }
+        }
+      });
+
+      destroyChart('lifeEventPositivity');
+      charts.lifeEventPositivity = new Chart(document.getElementById('lifeEventPositivityChart'), {
+        type: 'bar',
+        data: {
+          labels: th
+            ? ['บ้านสนุกสนาน (พอใจบ้าน)', 'บ้านยั่งยืน (พอใจบ้าน)', 'ซื้อบ้านแรก (มองบวกอนาคต)', 'มีลูกคนแรก (มองบวกอนาคต)', 'ค่าเฉลี่ยโลก (พอใจบ้าน)', 'เพิ่งเลิกรา (พอใจบ้าน)', 'กลับอยู่กับพ่อแม่ (พอใจบ้าน)', 'เพิ่งเกษียณ (มองบวกอนาคต)']
+            : ['Playful home (Current)', 'Sustainable home (Current)', 'First home buyers (Outlook)', 'First child (Outlook)', 'Global Average (Current)', 'After breakup (Current)', 'Moved w/ parents (Current)', 'Recent retirees (Outlook)'],
+          datasets: [{
+            label: '%',
+            data: [77, 75, 70, 69, 63, 54, 53, 41],
+            backgroundColor: ['#059669', '#10B981', '#0058A3', '#0284C7', '#64748B', '#F59E0B', '#EA580C', '#E11D48'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { x: { beginAtZero: true, max: 85, ticks: { callback: v => v + '%' } } },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    function renderSleep(subView = 'inequality') {
+      const th = currentLang === 'th';
+      destroyChart('sleepCountry');
+      charts.sleepCountry = new Chart(document.getElementById('sleepCountryChart'), {
+        type: 'bar',
+        data: {
+          labels: th
+            ? ['จีนแผ่นดินใหญ่', 'อินโดนีเซีย', 'อียิปต์', 'เอสโตเนีย', 'ประเทศไทย', 'ค่าเฉลี่ยโลก (57 ตลาด)', 'สหรัฐฯ / สวีเดน / ไอร์แลนด์', 'นอร์เวย์']
+            : ['Mainland China', 'Indonesia', 'Egypt', 'Estonia', 'Thailand', 'Global Avg (57 Markets)', 'USA / Sweden / Ireland', 'Norway'],
+          datasets: [{
+            label: 'IKEA Sleep Score (0–100)',
+            data: [74, 71, 70, 66, 65, 63, 57, 56],
+            backgroundColor: ['#0058A3', '#0284C7', '#0284C7', '#38BDF8', '#EAB308', '#475569', '#94A3B8', '#CBD5E1'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { x: { min: 45, max: 80 } },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      destroyChart('sleepSub');
+      const ctx = document.getElementById('sleepSubChart');
+      if (subView === 'inequality') {
+        charts.sleepSub = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: th
+              ? ['รายได้สูง', 'สมดุลงานดี', 'รายได้น้อย', 'LGBTQ+', 'ผู้พิการ', 'การเงินไม่มั่นคง', 'สมดุลงานแย่']
+              : ['Higher Income', 'Good Work-Life', 'Lower Income', 'LGBTQ+', 'Disabilities', 'Fin. Insecure', 'Poor Work-Life'],
+            datasets: [{
+              label: 'Sleep Score',
+              data: [67, 67, 59, 57, 56, 54, 52],
+              backgroundColor: ['#059669', '#10B981', '#F59E0B', '#F97316', '#EA580C', '#DC2626', '#991B1B'],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { min: 40, max: 75 } },
+            plugins: { legend: { display: false } }
+          }
+        });
+      } else {
+        charts.sleepSub = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: th
+              ? ['มือถือ (อายุ 18–24)', 'มือถือ (เฉลี่ยโลก)', 'มือถือ (อายุ 65+)', 'ทีวีในห้องนอน', 'แล็ปท็อป/แท็บเล็ต']
+              : ['Phone (Age 18–24)', 'Phone (Global Avg)', 'Phone (Age 65+)', 'TV in Bedroom', 'Laptop/Tablet'],
+            datasets: [{
+              label: '%',
+              data: [86, 72, 51, 39, 24],
+              backgroundColor: ['#DC2626', '#0058A3', '#64748B', '#0284C7', '#38BDF8'],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' } } },
+            plugins: { legend: { display: false } }
+          }
+        });
+      }
+    }
+
+    function renderSustainability(climateView = 'actions') {
+      const th = currentLang === 'th';
+      destroyChart('climateDetail');
+      const cfg = {
+        actions: {
+          labels: th
+            ? ['เก็บอาหารอย่างถูกวิธี', 'ใช้ไฟประหยัดพลังงาน', 'ซ่อม/ขาย/บริจาคเฟอร์นิเจอร์', 'ใช้ Smart Tech ประหยัดไฟ', 'กินมังสวิรัติ/วีแกน']
+            : ['Store food properly', 'Energy-efficient lighting', 'Repair/sell/donate furniture', 'Smart energy tech', 'Vegetarian / vegan'],
+          data: [82, 74, 70, 26, 15],
+          color: '#059669'
+        },
+        motivators: {
+          labels: th
+            ? ['ช่วยประหยัดเงิน', 'รู้ผลกระทบที่ชัดเจน', 'ดีต่อสุขภาพ', 'ทำได้ง่าย', 'มีข้อมูล/คำแนะนำเพิ่ม']
+            : ['Helps save money', 'Knowing impact', 'Good for health', 'Easy to do', 'More info / advice'],
+          data: [54, 42, 41, 39, 37],
+          color: '#0058A3'
+        },
+        barriers: {
+          labels: th
+            ? ['ขาดการสนับสนุนจากภาครัฐ', 'ไม่รู้วิธีที่ได้ผลสูงสุด', 'ต้นทุน/ค่าใช้จ่ายสูง']
+            : ['Lack of govt support', 'Unclear highest-impact actions', 'Cost'],
+          data: [46, 44, 41],
+          color: '#D97706'
+        }
+      }[climateView];
+
+      charts.climateDetail = new Chart(document.getElementById('climateDetailChart'), {
+        type: 'bar',
+        data: {
+          labels: cfg.labels,
+          datasets: [{ label: '%', data: cfg.data, backgroundColor: cfg.color, borderRadius: 6 }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { x: { beginAtZero: true, max: 95, ticks: { callback: v => v + '%' } } },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      destroyChart('renovation');
+      charts.renovation = new Chart(document.getElementById('renovationChart'), {
+        type: 'bar',
+        data: {
+          labels: th
+            ? ['2020: ปรับบ้านรับล็อกดาวน์', '2021: จัดระเบียบบ้านใหม่', '2022: ค่าครองชีพกระทบรีโนเวต', '2023: แผนรีโนเวต (2 ปี)', '2026: แผนรีโนเวต (2 ปี)', '2026: อัปเดต Storage (6 ด.)']
+            : ['2020: Lockdown changes', '2021: Reorganized home', '2022: Cost hit reno', '2023: Plan reno (2 yrs)', '2026: Plan reno (2 yrs)', '2026: Update storage (6m)'],
+          datasets: [{
+            label: 'Global (%)',
+            data: [40, 60, 35, 22, 26, 37],
+            backgroundColor: ['#94A3B8', '#0284C7', '#F59E0B', '#64748B', '#0058A3', '#4F46E5'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, max: 70, ticks: { callback: v => v + '%' } } },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    function getActiveTab() {
+      return document.querySelector('.tab-btn.active')?.dataset.tab || 'overview';
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('panel-' + tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+
+      if (tabId === 'needs') {
+        renderNeedsTrend(document.querySelector('[data-needs-chart].active')?.dataset.needsChart || 'bar');
+        renderNeedsGap(document.getElementById('gapSegmentSelect').value);
+      } else if (tabId === 'concerns') {
+        renderConcerns();
+      } else if (tabId === 'ideal') {
+        renderIdealHome();
+      } else if (tabId === 'positivity') {
+        renderPositivity();
+      } else if (tabId === 'sleep') {
+        renderSleep(document.querySelector('[data-sleep-view].active')?.dataset.sleepView || 'inequality');
+      } else if (tabId === 'sustainability') {
+        renderSustainability(document.querySelector('[data-climate-view].active')?.dataset.climateView || 'actions');
+      }
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('ikea_dash_lang', lang); } catch (e) {}
+
+      const dict = I18N[lang];
+      document.getElementById('hdrTitle').textContent = dict.hdrTitle;
+      document.getElementById('hdrSubtitle').textContent = dict.hdrSubtitle;
+      document.getElementById('qaBtnLabel').textContent = dict.qaBtnLabel;
+      document.getElementById('caveatBtnLabel').textContent = dict.caveatBtnLabel;
+      document.getElementById('fabQaLabel').textContent = dict.fabQaLabel;
+      document.getElementById('qaInput').placeholder = dict.qa_placeholder;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const isAct = btn.dataset.lang === lang;
+        btn.classList.toggle('active', isAct);
+        btn.classList.toggle('text-white', !isAct);
+      });
+
+      renderOverviewTable();
+      renderGapSelect();
+      renderC22Bars();
+      renderQuickPrompts();
+      resetQaChat();
+      switchTab(getActiveTab());
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      // Language Switcher
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+      });
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Needs Chart Type
+      document.querySelectorAll('[data-needs-chart]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-needs-chart]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderNeedsTrend(btn.dataset.needsChart);
+        });
+      });
+
+      // Gap Segment Filter
+      document.getElementById('gapSegmentSelect').addEventListener('change', e => {
+        renderNeedsGap(e.target.value);
+      });
+
+      // Lockdown Baseline Toggle
+      document.getElementById('toggleLockdownBaseline').addEventListener('change', e => {
+        document.getElementById('lockdownBaselineBox').classList.toggle('hidden', !e.target.checked);
+      });
+
+      // Sleep Sub-View
+      document.querySelectorAll('[data-sleep-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-sleep-view]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderSleep(btn.dataset.sleepView);
+        });
+      });
+
+      // Climate Sub-View
+      document.querySelectorAll('[data-climate-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-climate-view]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderSustainability(btn.dataset.climateView);
+        });
+      });
+
+      // Caveat Modal
+      const caveatModal = document.getElementById('caveatModal');
+      document.getElementById('openCaveatBtn').addEventListener('click', () => caveatModal.classList.remove('hidden'));
+      document.getElementById('closeCaveatBtn').addEventListener('click', () => caveatModal.classList.add('hidden'));
+      document.getElementById('okCaveatBtn').addEventListener('click', () => caveatModal.classList.add('hidden'));
+      caveatModal.addEventListener('click', e => { if (e.target === caveatModal) caveatModal.classList.add('hidden'); });
+
+      // Anonymous Q&A Modal
+      const qaModal = document.getElementById('qaModal');
+      const openQa = () => {
+        qaModal.classList.remove('hidden');
+        document.getElementById('qaInput').focus();
+      };
+      document.getElementById('openQaBtn').addEventListener('click', openQa);
+      document.getElementById('fabQaBtn').addEventListener('click', openQa);
+      document.getElementById('closeQaBtn').addEventListener('click', () => qaModal.classList.add('hidden'));
+      document.getElementById('clearQaBtn').addEventListener('click', resetQaChat);
+      qaModal.addEventListener('click', e => { if (e.target === qaModal) qaModal.classList.add('hidden'); });
+
+      document.getElementById('qaForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = document.getElementById('qaInput');
+        const q = inp.value.trim();
+        if (!q) return;
+        const safeQ = q.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        appendQaMessage('user', safeQ);
+        appendQaMessage('bot', answerQuestion(q));
+        inp.value = '';
+      });
+
+      applyLanguage(currentLang);
+    });
+  </script>
+</body>
+</html>
